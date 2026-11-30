@@ -1,11 +1,13 @@
 # PM · product
 ## Brief
-- core loop: prompt → Picks → Draft from previews → editor notes → Final MP4 (pm/product#draft-before-final · pm/product#natural-prompts-editor-notes)
-- outputs: Moments and Stories, silent MP4 only (pm/product#moments-and-stories · pm/product#mp4-only)
-- the moment: watching a Draft of "my Lisbon months" before anything downloads (pm/product#draft-before-final)
-- quality: draft · local · mixed · full; originals only when needed (pm/product#draft-before-final)
+- core loop: prompt → Picks → Storyboard → "go" → Preview (video | poster) → editor notes → Final (pm/product#storyboard-preview-final · pm/product#natural-prompts-editor-notes)
+- outputs: Stories as video (silent MP4) or Poster; Moments later (pm/product#moments-and-stories · pm/product#mp4-only · pm/product#poster-output)
+- the moment: seeing the storyboard of "my Lisbon months" before anything renders or downloads (pm/product#storyboard-preview-final)
+- quality: final `local` · `mixed` (video default) · `full`; originals only when needed (pm/product#storyboard-preview-final)
+- formats: video wide (default) or reel · poster portrait (default), square or print (pm/product#story-formats · pm/product#poster-output)
+- edits keep the previous version (pm/product#edits-keep-versions) · one set of Picks per memory; the video may skip some (pm/product#shared-picks)
 - organisation: Claude proposes Trips and Chapters, the user edits `trips.md` (pm/product#chapters-and-trips)
-- taste: 3 Styles — journal, polaroid, montage (pm/product#three-styles)
+- taste: video Styles journal (default), polaroid, montage · poster Styles diary (default), table, mosaic, collage (pm/product#three-styles)
 - non-goals: GIF (pm/product#mp4-only) · typing dates or album names (pm/product#natural-prompts-editor-notes)
 
 ## Decisions
@@ -23,10 +25,11 @@ Every output is a silent H.264 MP4 (30fps). No GIF.
 - serves: ceo/business#no-music-v1 · code: remotion/** · by: dev · 2026-11-30
 
 ## three-styles
-Exactly 3 Styles for now: journal (travel diary, 3.5s/shot, city title cards, place + date captions), polaroid (white frames, slight tilt, handwritten captions, 2.5s/shot), montage (punch-zooms, 1–1.5s cuts, bold country names).
-- why: user: "styles limited to 3 for now", tuned for photo memories
-- revisit: prompts keep fitting none of the three
-- serves: pm/product#moments-and-stories · code: .claude/skills/memory/styles/* · by: dev+agent · 2026-11-30
+3 video Styles: journal (default; travel diary, 3–3.5s/shot, city title cards), polaroid (prints landing on a table, 2.5s/shot), montage (punch-zooms, 1–1.5s cuts, bold place names). 4 poster Styles: diary (default; paper page, calm grid), table (scattered polaroid prints), mosaic (edge-to-edge tiles, one huge place name), collage (no words; 20–40 photos in a uniform grid, cols × rows = photo count, tile shape matched to the median photo; `--grid rows` optional). Chosen separately with `--style`.
+- why: user: "styles limited to 3 for now"; user: keep poster and video styles different, with a default for each; user: a no-words poster that maximises photos and minimises empty space, for blog posts; user: "let collage be uniform"
+- not: posters always in the video's Style (replaced 2026-11-30: user wants them separate) · paired defaults (user chose one default per output) · exactly 3 poster Styles (replaced 2026-11-30: user added collage) · collage rows by default (uneven with few landscapes)
+- revisit: prompts keep fitting none of the styles
+- serves: pm/product#moments-and-stories · code: .claude/skills/memory/styles/** · by: dev+agent · 2026-11-30
 
 ## chapters-and-trips
 Claude proposes Trips and Chapters with start and end dates in `trips.md`; the user reviews and edits them, and those edits are kept on every later run. Boundaries come from time-zone changes (exact country crossings), photo-density shifts, scene-label shifts and Claude skimming contact sheets of local previews; no GPS needed. Prompts can name a trip, chapter, person or feeling.
@@ -35,10 +38,10 @@ Claude proposes Trips and Chapters with start and end dates in `trips.md`; the u
 - revisit: proposed boundaries need heavy edits on most trips
 - serves: pm/product#moments-and-stories · code: .claude/skills/memory/** · by: dev+agent · 2026-11-30
 
-## draft-before-final
-Every Story renders a Draft first. Renders take `--quality`: `draft` (default; local previews, 540p, no download) · `local` (local previews, 720p; photos with only 360×480 previews shown small or skipped; no download) · `mixed` (1080p; originals only for picks whose preview is too soft) · `full` (1080p; originals for all picks). Same composition code for every tier; only the image source changes.
-- why: user asked for a thumbnail review before the final, and for options, with originals only when needed; 88% of photos have ~1024px previews, 12% only 360×480
-- not: Final always from originals at 1080p (replaced 2026-11-30: user wants local-only and mixed options) · final-only (every edit costs downloads)
+## storyboard-preview-final
+Every memory goes storyboard → preview → final, for a `video` or a `poster`. Storyboard: one plain, numbered image of the Picks in order; always made, and the skill waits for "go". Preview: from thumbnails, no download (video 540p, poster 1080px wide). Final `--quality`: `local` (thumbnails; video 720p) · `mixed` (originals only for picks whose thumbnail is too soft) · `full` (originals for all). Defaults: video final `mixed`; poster final `local` for square/portrait, `full` for print. Same composition code at every step; only the image source changes.
+- why: user: "storyboard -> preview -> poster | video"; options, with originals only when needed; 88% of thumbnails are ~1024px, 12% only 360×480
+- not: optional storyboard (replaced 2026-11-30: user made it the first step) · "draft" as the name (renamed preview) · final always from originals (replaced 2026-11-30)
 - serves: pm/product#moments-and-stories · code: .claude/skills/memory/** · by: dev+agent · 2026-11-30
 
 ## approve-large-downloads
@@ -52,3 +55,26 @@ Users prompt with chapters, trips, people and feelings, never dates or album nam
 - why: the feel should be like directing an editor
 - not: flags for dates/albums
 - serves: pm/product#moments-and-stories · code: .claude/skills/** · by: agent · 2026-11-30
+
+## story-formats
+Video `--format`: `wide` 16:9 (default; 1920×1080, chapters with title cards) · `reel` 9:16 (1080×1920, ~30s, ~2.3s/shot, no chapter cards, text kept in the middle band clear of Instagram's top bar and caption). Poster `--format`: `portrait` 4:5 (default; 2160×2700) · `square` 1:1 (2160×2160) · `print` A3 (from originals).
+- why: 16:9 for screens, 9:16 and 4:5 for a phone feed; most of the library is portrait
+- serves: pm/product#moments-and-stories · code: remotion/** · by: agent · 2026-11-30
+
+## poster-output
+A Poster is a still made from the approved Picks in a poster Style, rendered with Remotion (`remotion still`). It follows the same storyboard → preview → final steps as a video.
+- why: user: "storyboards are also an interesting way to share memories"
+- not: styled storyboards (slows review) · poster from PIL (would duplicate style code)
+- serves: pm/product#storyboard-preview-final · pm/product#three-styles · code: remotion/** · by: agent · 2026-11-30
+
+## edits-keep-versions
+An edit that replaces the picks or format keeps the previous version (`videos/<slug>/v<n>/` + `out/<slug>-v<n>-preview.mp4`).
+- why: v1 (16:9 with you) was worth keeping when v2 went scenic-only
+- serves: arch/architecture#per-video-folder · code: remotion/videos/** · by: agent · 2026-11-30
+
+## shared-picks
+One memory has one Storyboard = one set of Picks, in one folder (`public/<slug>/preview/`, `final/`). The poster uses all Picks; the video uses all of them or drops some for length (marked `video: skip` in picks.md) but never adds a photo outside the Picks. An edit changes the Picks once and both outputs follow. Picks are checked as whole frames (the poster barely crops), e.g. for "no people".
+- why: user: separate picks per output "makes editing confusing"; user: "video can drop some pics for length issues, but shares the same picked ones"
+- not: separate pick sets per output (confusing edits, two folders) · video forced to use every pick (lengths blow up)
+- serves: pm/product#storyboard-preview-final · pm/product#poster-output · code: .claude/skills/memory/**, tools/stage.py · by: dev · 2026-11-30
+

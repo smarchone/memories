@@ -1,4 +1,4 @@
-"""Propose trip/chapter boundaries from .cache/index.jsonl → .cache/segments.json.
+"""Propose trip/chapter boundaries from .cache/index.jsonl → .cache/trips/proposed.json.
 
 Signals (no GPS): time-zone changes (hard, exact), gaps of >= GAP_DAYS without photos,
 and shifts in distinctive scene labels (TF-IDF, 7-photo-day windows on each side).
@@ -8,7 +8,7 @@ from collections import Counter, defaultdict
 from datetime import date, datetime
 
 INDEX = sys.argv[1] if len(sys.argv) > 1 else ".cache/index.jsonl"
-OUT = sys.argv[2] if len(sys.argv) > 2 else ".cache/segments.json"
+OUT = sys.argv[2] if len(sys.argv) > 2 else ".cache/trips/proposed.json"
 START = date(2023, 9, 1)
 GAP_DAYS = 6          # no photos for this many days → boundary
 MIN_TZ_RUN = 2        # tz runs shorter than this are merged into neighbours
@@ -134,6 +134,8 @@ for s in segs:
 for i, s in enumerate(merged, 1):
     s["id"] = i
 segs = merged
+import os
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump(segs, open(OUT, "w"), indent=1)
 for s in segs:
     print(f"{s['id']:>2} {s['start']} → {s['end']} {s['days']:>4}d {s['photos']:>5}p {s['country']:<6} {s['kind']:<8} "

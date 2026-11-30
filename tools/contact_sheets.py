@@ -1,6 +1,6 @@
-"""Make one 4x3 contact sheet per segment from local previews → .cache/sheets/seg-NN.jpg.
+"""Make one 4x3 contact sheet per segment from local previews → .cache/trips/seg-NN.jpg.
 
-Run: uv run --with pillow python tools/contact_sheets.py .cache/segments.json .cache/sheets
+Run: uv run --with pillow python tools/contact_sheets.py .cache/trips/proposed.json .cache/trips
 """
 import json, os, sys
 from PIL import Image, ImageDraw
