@@ -1,6 +1,6 @@
 # PM · product
 ## Brief
-- core loop: prompt → Picks → Storyboard → "go" → Preview (video | poster) → "go" → Final; notes at either stop (pm/product#storyboard-preview-final · pm/product#natural-prompts-editor-notes)
+- core loop: prompt → Picks → Storyboard → "go" → Preview (video | poster) → "go" → Final; notes after the Preview are applied in place (pm/product#storyboard-preview-final · pm/product#natural-prompts-editor-notes)
 - director: Claude makes every call (picks, Style, format, edits, composition); a taste you name wins (pm/product#claude-directs)
 - outputs: Stories as video (silent MP4) or Poster; Moments later (pm/product#moments-and-stories · pm/product#mp4-only · pm/product#poster-output)
 - the moment: seeing the storyboard of "my Lisbon months" before anything renders or downloads (pm/product#storyboard-preview-final)
@@ -40,9 +40,9 @@ Claude proposes Trips and Chapters with start and end dates in `trips.md`; the u
 - serves: pm/product#moments-and-stories · code: .agents/skills/memory/** · by: dev+agent · 2026-11-30
 
 ## storyboard-preview-final
-Every memory goes storyboard → preview → final, for a `video` or a `poster`. Two stops: Storyboard (one plain, numbered image of the Picks in order; always made) waits for "go" or notes; Preview (from thumbnails, no download; video 540p, poster 1080px wide) waits for "go" → Final, or notes: dropping/swapping photos goes back to the Storyboard, other notes redo the Preview. Final `--quality`: `local` (thumbnails; video 720p) · `mixed` (originals only for picks whose thumbnail is too soft) · `full` (originals for all). Defaults: video final `mixed`; poster final `local` for square/portrait, `full` for print. Same composition code at every step; only the image source changes.
-- why: user: "storyboard -> preview -> poster | video"; user: "storyboard -> go? -> preview -> go? or drop or edit storyboard"; options, with originals only when needed; 88% of thumbnails are ~1024px, 12% only 360×480
-- not: optional storyboard (replaced 2026-11-30: user made it the first step) · "draft" as the name (renamed preview) · final always from originals (replaced 2026-11-30) · Final only by `/memory final` command (replaced 2026-12-01: "go" at the Preview starts it)
+Every memory goes storyboard → preview → final, for a `video` or a `poster`. Two stops: Storyboard (one plain, numbered image of the Picks in order; always made) waits for "go" or notes; Preview (from thumbnails, no download; video 540p, poster 1080px wide) waits for "go" → Final, or notes: every note, including adding, dropping or swapping photos, is applied in place and redoes the Preview (Claude says what it changed, e.g. a photo added to keep the grid); the Storyboard is redrawn as a record, not a stop. Final `--quality`: `local` (thumbnails; video 720p) · `mixed` (originals only for picks whose thumbnail is too soft) · `full` (originals for all). Defaults: video final `mixed`; poster final `local` for square/portrait, `full` for print. Same composition code at every step; only the image source changes.
+- why: user: "storyboard -> preview -> poster | video"; user: "storyboard -> go? -> preview -> go? or drop or edit storyboard"; user picked "edit in place" (variants/pipeline); options, with originals only when needed; 88% of thumbnails are ~1024px, 12% only 360×480
+- not: optional storyboard (replaced 2026-11-30: user made it the first step) · "draft" as the name (renamed preview) · final always from originals (replaced 2026-11-30) · Final only by `/memory final` command (replaced 2026-12-01: "go" at the Preview starts it) · photo changes at the Preview go back to the Storyboard (replaced 2026-12-01: edit in place, one stop per change)
 - serves: pm/product#moments-and-stories · code: .agents/skills/memory/** · by: dev+agent · 2026-12-01
 
 ## approve-large-downloads

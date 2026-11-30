@@ -4,7 +4,7 @@ Every memory goes **storyboard → preview → final**, as a **video** or a **po
 ```
 "<prompt>" ─▶ storyboard ──"go"──▶ preview  video|poster ──"go"──▶ final  video|poster
               (picks, always)       (from thumbnails, 0 MB)           (asks if > 200MB)
-                  ▲ notes ↺             ▲ notes ↺ (drop/swap photos → back to storyboard)
+                  ▲ notes ↺             ▲ notes ↺ (all notes applied in place, photo changes too)
 ```
 
 ## Commands

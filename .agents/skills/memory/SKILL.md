@@ -77,7 +77,7 @@ Follow `.agents/skills/remotion-best-practices`: animation only via `useCurrentF
 ### 7 · Preview
 - video: `npx remotion render src/index.ts <slug> out/<slug>-preview.mp4 --scale=0.5 --crf=23`
 - poster: `npx remotion still src/index.ts <slug>-poster out/<slug>-poster-preview.jpg --scale=0.5`
-No download. Give the path and what to look at, then **stop** until the user says "go" (→ step 8 with the default `--quality`), or sends notes: dropping or swapping photos goes back to the storyboard (step 3); other notes redo the preview.
+No download. Give the path and what to look at, then **stop** until the user says "go" (→ step 8 with the default `--quality`), or sends notes. Apply every note in place, photo changes included: update picks.md, re-stage only new picks, redraw the storyboard as a record (don't stop on it), redo the preview, and say in one line what you changed beyond the note (e.g. "added #63 to keep 6×4").
 
 ### 8 · Final
 Originals (for `mixed`: only picks flagged soft; for `full`: all):
