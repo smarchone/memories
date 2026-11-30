@@ -16,3 +16,7 @@ variants
 TODO
 # remotion: track the project, not the per-memory compositions (they describe personal photos)
 remotion/videos/
+
+# personal travel data — keep local
+trips.md
+library-check.md
