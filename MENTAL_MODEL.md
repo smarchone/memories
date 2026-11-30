@@ -38,7 +38,7 @@ Edits use **facts**: properties of a photo measured once per memory (tilt now; s
 |---|---|---|
 | **what** (taste) | `.agents/skills/memory/styles/{video,poster}/*.md` | each style's composition + edits, in words and numbers |
 | **how** (mechanism) | `remotion/src/kit/` | `layout.ts` (uniformGrid, justifiedRows) · `Photo.tsx` (clip, rotate + cover-zoom, focus, grade, zoom, pan) |
-| **this memory** | `remotion/videos/<slug>/` | `picks.md` + `Memory.tsx` / `Poster.tsx`, written fresh from the style, built from the kit |
+| **this memory** | `remotion/memories/<slug>/` | `picks.md` + `Video.tsx` / `Poster.tsx`, written fresh from the style, built from the kit |
 
 ## The steps you see
 
@@ -64,7 +64,7 @@ Edits use **facts**: properties of a photo measured once per memory (tilt now; s
   runs/<slug>/                 candidates, numbered sheets, storyboard, close-ups, staged.json, tilt.json, stills
 remotion/
   src/  (committed)            index.ts · Root.tsx · kit/
-  videos/<slug>/  (local)      picks.md · Memory.tsx · Poster.tsx · v1/ v2/ (earlier versions)
+  memories/<slug>/  (local)      picks.md · Video.tsx · Poster.tsx · v1/ v2/ (earlier versions)
   public/<slug>/  (local)      preview/ (thumbnail copies) · final/ (originals, only after a final)
   out/  (local)                <slug>-preview.mp4 · <slug>-poster-preview.jpg · finals
 tools/                         build_index · propose_trips · contact_sheets · candidates · sheet · storyboard · closeup · stage · tilt

@@ -52,7 +52,7 @@ uv run -q --with pillow python tools/sheet.py .cache/runs/<slug>/candidates.json
 Labels are Apple's (`Trail`, `Ridge`, `Summit`, `Glacier`, `Snow`, `Lake`, `Sunset`, …): check the index for the vocabulary. "No people" → `--none "People,Glasses,Sunglasses,Selfie,Headgear,Hat,Baseball Hat,Jacket,Clothing,Face,Portrait,Hiking,Backpack,Luggage,Crowd"`.
 
 ### 2 · Pick
-Read every sheet in `.cache/runs/<slug>/sheets/`. Pick by number following `story-rules.md` and the style's shot count (a video: 16–24; a poster: the style's range). Write `remotion/videos/<slug>/picks.md`: prompt, output, style, format, arc, then one line per shot `NN · #cand · date · what · why`. Place names you're not sure of go in picks.md with `?` and never on screen.
+Read every sheet in `.cache/runs/<slug>/sheets/`. Pick by number following `story-rules.md` and the style's shot count (a video: 16–24; a poster: the style's range). Write `remotion/memories/<slug>/picks.md`: prompt, output, style, format, arc, then one line per shot `NN · #cand · date · what · why`. Place names you're not sure of go in picks.md with `?` and never on screen.
 
 ### 3 · Storyboard (always)
 `uv run -q --with pillow python tools/storyboard.py <slug> <#,#,…>` → `.cache/runs/<slug>/storyboard.jpg`.
@@ -62,8 +62,9 @@ Check it yourself against the prompt and fix it first. For "no people" (or any r
 `python3 -I tools/stage.py <slug> <#,#,…>` copies thumbnails to `remotion/public/<slug>/preview/NN.jpg` (read-only copy) and flags ones under 1000px as soft.
 
 ### 5 · Code
-- **video:** write `remotion/videos/<slug>/Memory.tsx` fresh from `styles/video/<style>.md`; register a `<Composition>` in `remotion/src/Root.tsx` (id `<slug>`, the format's size, 30fps, prop `quality`).
-- **poster:** write `remotion/videos/<slug>/Poster.tsx` fresh from `styles/poster/<style>.md`; register a `<Still>` (id `<slug>-poster`, the format's size, prop `quality`).
+- **video:** write `remotion/memories/<slug>/Video.tsx` fresh from `styles/video/<style>.md`; register a `<Composition>` in `remotion/src/Root.tsx` (id `<slug>`, the format's size, 30fps, prop `quality`).
+- **poster:** write `remotion/memories/<slug>/Poster.tsx` fresh from `styles/poster/<style>.md`; register a `<Still>` (id `<slug>-poster`, the format's size, prop `quality`).
+- **Root.tsx is local** (gitignored: it names every memory). If it is missing (fresh clone), generate it: export `RemotionRoot` with one `<Composition>` per `remotion/memories/*/Video.tsx` and one `<Still>` per `remotion/memories/*/Poster.tsx`, using each file's exported size/duration constants. `Video.tsx` is the video composition, `Poster.tsx` the poster.
 - **kit:** build from `remotion/src/kit/` instead of re-writing mechanisms. Composition helpers live in `kit/layout.ts` (`tilesFromSizes`, `uniformGrid`, `justifiedRows`, which wraps Flickr's `justified-layout`; prefer a proven library over new layout maths), and image edits in `kit/Photo.tsx` (`<Photo src x y w h edits={{rotate, focus, grade, zoom, pan, origin}}/>`, a clip box with cover-zoom so rotated photos never show corners; for video, compute `zoom`/`pan` per frame with `interpolate()` and pass them in). Each style's **Composition & edits** section says which to use. A new reusable mechanism goes into the kit, never copied into a memory.
 - **facts → edits:** after staging, run `uv run -q --with opencv-python-headless --with numpy --with pillow python tools/facts.py <slug>`. It uses Apple Vision on-device (`tools/vision_facts.swift`, compiled to `.cache/bin/`) for the horizon and for people/face boxes, falls back to line-finding (`tools/tilt.py`) for buildings, and writes `.cache/runs/<slug>/facts.json` + `tilt-check.jpg` + `people-check.jpg`. **Review both sheets.** Reject tilts that look worse: upward or receding perspective, ridges, wires (in the first run about half were rejected). Mark each `reviewed` in facts.json. Vision finds clear people and faces but **misses tiny figures**, so for "no people" the close-up check is still required. Put the accepted angles in the composition as `TILT` and pass them to `<Photo edits>` only if the style's Edits say to straighten (table and polaroid ignore them).
 Follow `.agents/skills/remotion-best-practices`: animation only via `useCurrentFrame()` + `interpolate()`, no CSS animation or `Math.random()` (seed any scatter by index), images via `staticFile()`, `TransitionSeries` for video cuts. Image folder = `preview/` for preview and `local`, `final/` for `mixed`/`full`; that is the only difference between steps.
@@ -83,7 +84,7 @@ Originals (for `mixed`: only picks flagged soft; for `full`: all):
 - poster: `npx remotion still src/index.ts <slug>-poster out/<slug>-poster.jpg --props='{"quality":"<q>"}'`
 
 ## Edits
-`/memory edit <slug> "<note>"`: change `picks.md` and the TSX in place; re-stage only new picks; redo the current step (storyboard, preview or final). An edit that replaces the picks or the format first saves the old version to `videos/<slug>/v<n>/` and `out/<slug>-v<n>-preview.mp4`. A style change keeps the picks.
+`/memory edit <slug> "<note>"`: change `picks.md` and the TSX in place; re-stage only new picks; redo the current step (storyboard, preview or final). An edit that replaces the picks or the format first saves the old version to `memories/<slug>/v<n>/` and `out/<slug>-v<n>-preview.mp4`. A style change keeps the picks.
 
 ## Output
 `remotion/out/<slug>-preview.mp4`, `<slug>.mp4`, `<slug>-poster-preview.jpg`, `<slug>-poster.jpg`. Personal; gitignored; never committed or published.

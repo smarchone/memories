@@ -2,7 +2,7 @@
 .cache/
 remotion/public/
 remotion/out/
-remotion/videos/*/previews/
+remotion/memories/*/previews/
 out/
 *.mp4
 *.mov
@@ -15,7 +15,9 @@ node_modules/
 variants
 TODO
 # remotion: track the project, not the per-memory compositions (they describe personal photos)
-remotion/videos/
+remotion/memories/
+# Root.tsx lists every memory by slug, so it stays local too; Claude regenerates it from remotion/memories/
+remotion/src/Root.tsx
 
 # personal travel data — keep local
 trips.md

@@ -20,7 +20,7 @@ main components:
 - osxphotos query → JSON candidates (uuid, date, persons, labels, place, score, live_photo, ismissing)
 - osxphotos export `--download-missing --convert-to-jpeg` → `public/<video>/NNN.jpg`
 - style brief (`styles/<name>.md`) → pacing, motion, type, how to open and end
-- Claude → `src/Memory.tsx` (follows remotion-best-practices: `useCurrentFrame`, `interpolate`, `<Img src={staticFile()}>`)
+- Claude → `src/Video.tsx` (follows remotion-best-practices: `useCurrentFrame`, `interpolate`, `<Img src={staticFile()}>`)
 - check: `npx remotion still` on 3 frames → full `npx remotion render` → `out/<video>.mp4`
 
 directions:

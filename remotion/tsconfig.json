@@ -9,5 +9,5 @@
     "noEmit": true,
     "resolveJsonModule": true
   },
-  "include": ["src", "videos"]
+  "include": ["src", "memories"]
 }

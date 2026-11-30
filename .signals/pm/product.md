@@ -68,9 +68,9 @@ A Poster is a still made from the approved Picks in a poster Style, rendered wit
 - serves: pm/product#storyboard-preview-final · pm/product#three-styles · code: remotion/** · by: agent · 2026-11-30
 
 ## edits-keep-versions
-An edit that replaces the picks or format keeps the previous version (`videos/<slug>/v<n>/` + `out/<slug>-v<n>-preview.mp4`).
+An edit that replaces the picks or format keeps the previous version (`memories/<slug>/v<n>/` + `out/<slug>-v<n>-preview.mp4`).
 - why: v1 (16:9 with you) was worth keeping when v2 went scenic-only
-- serves: arch/architecture#per-video-folder · code: remotion/videos/** · by: agent · 2026-11-30
+- serves: arch/architecture#per-memory-folder · code: remotion/memories/** · by: agent · 2026-11-30
 
 ## shared-picks
 One memory has one Storyboard = one set of Picks, in one folder (`public/<slug>/preview/`, `final/`). The poster uses all Picks; the video uses all of them or drops some for length (marked `video: skip` in picks.md) but never adds a photo outside the Picks. An edit changes the Picks once and both outputs follow. Picks are checked as whole frames (the poster barely crops), e.g. for "no people".
