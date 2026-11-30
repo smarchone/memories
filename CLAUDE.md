@@ -1,7 +1,7 @@
 # memories
 
 Photo memories (Moments, Stories) made from the Mac Photos library with osxphotos and Claude-written Remotion code, output as silent MP4.
-Decisions live in `.signals/` (run `/signals ctx <task>` before building). Background: `research.md`, `commands.md`, `library-check.md`, `trips.md`.
+Decisions live in `.signals/` (run `/signals ctx <task>` before building). Background: `RESEARCH.md`, `COMMANDS.md`, `library-check.md`, `trips.md`.
 
 ## The Photos library is read-only. No exceptions.
 

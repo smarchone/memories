@@ -78,4 +78,4 @@ tools/                         build_index · propose_trips · contact_sheets ·
 - **Test frames** before every render: black edges, cut faces, text over the subject.
 - **Download approval** over ~200MB.
 
-More detail: `commands.md` (commands and options), `.claude/skills/memory/SKILL.md` (the steps), `.signals/` (why each decision was made).
+More detail: `COMMANDS.md` (commands and options), `.claude/skills/memory/SKILL.md` (the steps), `.signals/` (why each decision was made).

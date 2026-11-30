@@ -76,4 +76,4 @@ Session: intuition panel + variants, 2026-11-30. Nothing has been run against th
 ## Related files
 - `BRIEF.md` — the brief that fed the variants (predates decisions 9–11)
 - `variants/` — 5 variants; chosen: 2 Moments + 3 Story Director
-- `commands.md` — how the commands and prompting feel
+- `COMMANDS.md` — how the commands and prompting feel

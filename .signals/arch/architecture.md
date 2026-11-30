@@ -2,8 +2,9 @@
 ## Brief
 - shape: osxphotos (read + fetch) → Claude-written Remotion composition built from a shared kit (layout + Photo edits) → MP4/JPG, orchestrated by a Claude Code skill (arch/architecture#fetch-only-picks · arch/architecture#claude-writes-remotion)
 - taste lives in markdown, not code (arch/architecture#styles-in-skill)
+- facts: Apple Vision on-device, every tilt reviewed, close-up check for people (arch/architecture#vision-facts)
 - state: one folder per video; Preview and Final share one TSX (arch/architecture#per-video-folder) · commands read the local index, not the Photos DB (arch/architecture#local-index)
-- hard lines: personal photos/outputs never committed (arch/architecture#personal-data-never-committed) · Photos library is read-only, nothing is ever deleted (arch/architecture#library-read-only) · no bulk iCloud download (arch/architecture#fetch-only-picks) · photos stay local (ceo/business#photos-stay-local) · read third-party skills before installing (arch/architecture#read-third-party-skills)
+- hard lines: personal photos, travel data and per-memory files never committed; private repo (arch/architecture#personal-data-never-committed) · Photos library is read-only, nothing is ever deleted (arch/architecture#library-read-only) · no bulk iCloud download (arch/architecture#fetch-only-picks) · photos stay local (ceo/business#photos-stay-local) · read third-party skills before installing (arch/architecture#read-third-party-skills)
 
 ## Decisions
 
@@ -50,6 +51,13 @@ Commands read a local index (`.cache/index.jsonl`: uuid, date, tz, labels, score
 
 
 ## personal-data-never-committed
-`.cache/` (index, contact sheets, storyboards), `remotion/public/`, `remotion/out/` and all image/video files are gitignored and never committed or published.
-- why: they're personal photos and metadata; ceo/business#photos-stay-local
-- serves: ceo/business#photos-stay-local · code: .gitignore · by: agent · 2026-11-30
+`.cache/` (index, contact sheets, storyboards, facts), `remotion/public/`, `remotion/out/`, `remotion/videos/` (per-memory picks and compositions), `trips.md`, `library-check.md` and all image/video files are gitignored and never committed or published. Code lives in the private GitHub repo `smarchone/memories`.
+- why: they're personal photos, travel dates and places; ceo/business#photos-stay-local; user: "leave out the video/, node_modules and out"; user had trips.md and library-check.md removed from history and force-pushed
+- serves: ceo/business#photos-stay-local · code: .gitignore · by: dev+agent · 2026-12-01
+
+## vision-facts
+Facts come from Apple Vision on-device (`tools/vision_facts.swift` → `.cache/bin/`, run by `tools/facts.py`): horizon angle for tilt, people and face boxes. Where Vision finds no horizon (buildings), line-finding (`tools/tilt.py`) is the fallback. Every suggested tilt is reviewed on `tilt-check.jpg` and marked accept/reject in `facts.json` (perspective, ridges and wires fool both). Vision misses tiny figures in ~1024px thumbnails, so for "no people" the close-up check (`tools/closeup.py`, by eye) stays required; `people-check.jpg` is a pre-filter.
+- why: user: "add apple vision support - tilt and people check"; ceo/business#borrow-dont-reinvent; in tests Vision found 3/3 clear people but 0/6 tiny figures, and ~half of horizon suggestions were wrong
+- not: line-finding alone (fooled by perspective) · Vision as the only people gate (misses small figures) · pyobjc (extra install; Swift ships with the command-line tools)
+- serves: pm/product#facts-then-edits · ceo/business#borrow-dont-reinvent · ceo/business#photos-stay-local · code: tools/facts.py, tools/vision_facts.swift, tools/tilt.py, tools/closeup.py · by: dev+agent · 2026-12-01
+
