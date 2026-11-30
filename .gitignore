@@ -14,6 +14,5 @@ node_modules/
 
 variants
 TODO
-# remotion project stays local, except src/ (entry, Root, shared kit)
-remotion/*
-!remotion/src/
+# remotion: track the project, not the per-memory compositions (they describe personal photos)
+remotion/videos/
