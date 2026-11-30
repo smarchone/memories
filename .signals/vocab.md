@@ -3,7 +3,7 @@
 |---|---|---|
 | **Memory** | everything made for one slug: Picks, Storyboard, and its video and/or Poster (`/memory`, `remotion/memories/<slug>/` with `picks.md`, `Video.tsx`, `Poster.tsx`) | the unit the user asks for and edits |
 | **Moment** | 4–8s silent looping MP4 from 1–5 photos or one Live Photo; first frame = last frame | the glanceable unit |
-| **Story** | ~60s silent MP4 with an arc, ~30–40 photos | the watched unit |
+| **Story** | silent MP4 with an arc; Claude sets its length and photo count per story, paced by the Style | the watched unit |
 | **Chapter** | a long stay in one place, months at a time; dates proposed by Claude, edited by the user | the user lived months in one place |
 | **Trip** | a stretch of travel with start and end dates, proposed by Claude and edited by the user in `trips.md` | the unit prompts name |
 | **Style** | a markdown brief inside the skill; video Styles (pacing, motion, type) and poster Styles (layout, type) are separate | where taste lives |

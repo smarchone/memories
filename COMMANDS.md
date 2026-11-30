@@ -31,10 +31,10 @@ Every memory goes **storyboard → preview → final**, as a **video** or a **po
 | | **video** | **poster** |
 |---|---|---|
 | **what it is** | a silent MP4 | a single JPG |
-| **`--style`** | **journal** · polaroid · montage | **diary** · table · mosaic |
+| **`--style`** | **journal** · polaroid · montage | **diary** · table · mosaic · collage |
 | style is about | time: pacing, motion, cuts, title cards | space: layout, density, type |
 | **`--format`** | **wide** 16:9 (1920×1080) · reel 9:16 (1080×1920) | **portrait** 4:5 (2160×2700) · square 1:1 (2160×2160) · print A3 (4961×7016) |
-| **photos used** | 16–24 (a reel ~16) | diary 9–16 · table 7–12 · mosaic 16–30 · collage 20–40 |
+| **photos used** | Claude's call per story, paced by the style (often 16–24) | diary 9–16 · table 7–12 · mosaic 16–30 · collage 20–40 |
 | **preview** | 540p MP4 from thumbnails · ~1 min to render | ~1080px JPG from thumbnails · seconds |
 | **`--quality`** (final) | **mixed** · local · full | **local** for square/portrait · **full** for print |
 | what local gives | 720p, soft on big screens | sharp enough, since each tile is only ~500–700px |
@@ -43,7 +43,7 @@ Every memory goes **storyboard → preview → final**, as a **video** or a **po
 | **typical use** | watching on a screen (wide), Instagram Reels (reel) | Instagram feed (portrait), grid/WhatsApp (square), wall (print) |
 
 **Shared:** the prompt, picks, storyboard, `edit`, the read-only library, and asking before downloading over 200MB.
-**Mixing them:** one "go" can make both from the same picks. If a poster style needs fewer photos (table: 7–12), it takes the strongest of the approved picks. If it needs more (mosaic: 16–30), extra shots are proposed on a new storyboard first.
+**Mixing them:** one "go" can make both from the same picks. The poster uses all of them; the video uses all or skips some for length. The storyboard says which counts fit which style (e.g. "24: collage 6×4 ✓ · diary takes 16"), so if a poster style's range doesn't fit, change the style or edit the picks on the storyboard; it never quietly drops or adds photos.
 
 ## Styles
 Video (`styles/video/`):

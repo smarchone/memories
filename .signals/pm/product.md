@@ -5,7 +5,7 @@
 - the moment: seeing the storyboard of "my Lisbon months" before anything renders or downloads (pm/product#storyboard-preview-final)
 - quality: final `local` · `mixed` (video default) · `full`; originals only when needed (pm/product#storyboard-preview-final)
 - formats: video wide (default) or reel · poster portrait (default), square or print (pm/product#story-formats · pm/product#poster-output)
-- edits keep the previous version (pm/product#edits-keep-versions) · one set of Picks per memory; the video may skip some (pm/product#shared-picks)
+- edits keep the previous version (pm/product#edits-keep-versions) · one set of Picks per memory; the video may skip some (pm/product#shared-picks) · Claude matches poster Style to the Picks (pm/product#poster-style-fits-picks)
 - organisation: Claude proposes Trips and Chapters, the user edits `trips.md` (pm/product#chapters-and-trips)
 - taste: video Styles journal (default), polaroid, montage · poster Styles diary (default), table, mosaic, collage (pm/product#three-styles)
 - non-goals: GIF (pm/product#mp4-only) · typing dates or album names (pm/product#natural-prompts-editor-notes)
@@ -13,10 +13,10 @@
 ## Decisions
 
 ## moments-and-stories
-Two outputs: Moments (`/moment`, 4–8s loops, first frame = last frame) and Stories (`/memory`, ~60s with an arc). Story = Variant 3 Story Director; Moment = Variant 2.
-- why: user picked "moments + story director"
-- not: Album→MP4 only (no picking) · Growing Studio (premature) · Borrowed Director (taste not ours)
-- serves: ceo/business#personal-memories-own-taste · code: .agents/skills/** · by: dev · 2026-11-30
+Two outputs: Moments (`/moment`, 4–8s loops, first frame = last frame) and Stories (`/memory`, with an arc; length and photo count are Claude's call per story, paced by the Style). Story = Variant 3 Story Director; Moment = Variant 2.
+- why: user picked "moments + story director"; user: "i dont care about fitting the length... let claude take the decision"
+- not: Album→MP4 only (no picking) · Growing Studio (premature) · Borrowed Director (taste not ours) · fixed ~60s Stories (replaced 2026-12-01: user leaves length to Claude)
+- serves: ceo/business#personal-memories-own-taste · code: .agents/skills/** · by: dev · 2026-12-01
 
 ## mp4-only
 Every output is a silent H.264 MP4 (30fps). No GIF.
@@ -84,3 +84,8 @@ After "go", photo Facts are measured once per memory and reviewed once (tilt and
 - not: one global edit pipeline for every style (wrong for table/polaroid) · re-measuring per style (repeat reviews)
 - serves: pm/product#three-styles · pm/product#shared-picks · code: .agents/skills/memory/styles/**, tools/tilt.py · by: dev+agent · 2026-11-30
 
+## poster-style-fits-picks
+The poster always uses all Picks. Claude judges which poster Style suits them: when no `--style` is given and the count doesn't fit the default (diary 9–16), Claude uses a Style whose range fits and says so, or asks for more Picks on a new storyboard. It never leaves Picks out of a poster to fit a Style.
+- why: 24 Picks vs diary’s 16; user: "claude can take decisions … to make the best judgement over styles", narrowed to keep pm/product#shared-picks
+- not: poster drops Picks to fit a Style (would break pm/product#shared-picks) · always stop and ask (friction on a cheap preview)
+- serves: pm/product#shared-picks · pm/product#three-styles · code: .agents/skills/memory/SKILL.md, COMMANDS.md · by: dev+agent · 2026-12-01

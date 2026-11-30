@@ -52,7 +52,7 @@ uv run -q --with pillow python tools/sheet.py .cache/runs/<slug>/candidates.json
 Labels are Apple's (`Trail`, `Ridge`, `Summit`, `Glacier`, `Snow`, `Lake`, `Sunset`, …): check the index for the vocabulary. "No people" → `--none "People,Glasses,Sunglasses,Selfie,Headgear,Hat,Baseball Hat,Jacket,Clothing,Face,Portrait,Hiking,Backpack,Luggage,Crowd"`.
 
 ### 2 · Pick
-Read every sheet in `.cache/runs/<slug>/sheets/`. Pick by number following `story-rules.md` and the style's shot count (a video: 16–24; a poster: the style's range). Write `remotion/memories/<slug>/picks.md`: prompt, output, style, format, arc, then one line per shot `NN · #cand · date · what · why`. Place names you're not sure of go in picks.md with `?` and never on screen.
+Read every sheet in `.cache/runs/<slug>/sheets/`. Pick by number following `story-rules.md` and the style's pacing; the video's length and shot count are your call (pm/product#moments-and-stories). A poster uses all Picks: if no `--style` is given and the count doesn't fit the default, use a poster Style whose range fits and say so, or ask for more Picks on a new storyboard; never leave Picks out of a poster (pm/product#poster-style-fits-picks). Write `remotion/memories/<slug>/picks.md`: prompt, output, style, format, arc, then one line per shot `NN · #cand · date · what · why`. Place names you're not sure of go in picks.md with `?` and never on screen.
 
 ### 3 · Storyboard (always)
 `uv run -q --with pillow python tools/storyboard.py <slug> <#,#,…>` → `.cache/runs/<slug>/storyboard.jpg`.
