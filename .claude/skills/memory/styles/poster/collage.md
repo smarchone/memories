@@ -13,3 +13,7 @@ As many photos as possible, as little empty space as possible, no words. For blo
 - **Gutters:** 0.4% of the width (≈8px at 2160), white `#ffffff` on light pages, or `#111` with `--dark`. No outer margin beyond one gutter.
 - **No borders, shadows, grain or rotation.** The photos are the whole design.
 - **Formats:** any poster format. Square and portrait work inline in a post; print needs originals. For a full-width blog header, ask for a wide canvas.
+
+## Composition & edits (kit)
+- **Composition:** `uniformGrid(tiles, box)` (`--grid rows` → `justifiedRows`), gutter 0.4% of the width, white background.
+- **Edits:** straighten with the reviewed tilt Facts (`<Photo edits={{rotate}}/>`) · crop around the subject when known · no grade.

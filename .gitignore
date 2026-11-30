@@ -14,4 +14,8 @@ node_modules/
 
 variants
 TODO
-remotion
+# remotion project stays local, except the shared kit (src/kit/)
+remotion/*
+!remotion/src/
+remotion/src/*
+!remotion/src/kit/

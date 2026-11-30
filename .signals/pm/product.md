@@ -78,3 +78,9 @@ One memory has one Storyboard = one set of Picks, in one folder (`public/<slug>/
 - not: separate pick sets per output (confusing edits, two folders) · video forced to use every pick (lengths blow up)
 - serves: pm/product#storyboard-preview-final · pm/product#poster-output · code: .claude/skills/memory/**, tools/stage.py · by: dev · 2026-11-30
 
+## facts-then-edits
+After "go", photo Facts are measured once per memory and reviewed once (tilt now via `tools/tilt.py` + `tilt-check.jpg`; subject and light later), stored per memory in `.cache/runs/<slug>/`. Each Style's markdown has a Composition part (layout) and an Edits part (which Image edits it applies to each photo, using the Facts, e.g. collage straightens; table ignores tilt and adds seeded ±7°). Switching Style reuses the Facts without re-review.
+- why: user: tilt is good, but some styles should drop it and others need different image edits; user: "layout is poster composition, photo is image editing"
+- not: one global edit pipeline for every style (wrong for table/polaroid) · re-measuring per style (repeat reviews)
+- serves: pm/product#three-styles · pm/product#shared-picks · code: .claude/skills/memory/styles/**, tools/tilt.py · by: dev+agent · 2026-11-30
+

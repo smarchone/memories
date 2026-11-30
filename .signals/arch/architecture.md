@@ -1,6 +1,6 @@
 # Architect · architecture
 ## Brief
-- shape: osxphotos (read + fetch) → Claude-written Remotion TSX → MP4, orchestrated by a Claude Code skill (arch/architecture#fetch-only-picks · arch/architecture#claude-writes-remotion)
+- shape: osxphotos (read + fetch) → Claude-written Remotion composition built from a shared kit (layout + Photo edits) → MP4/JPG, orchestrated by a Claude Code skill (arch/architecture#fetch-only-picks · arch/architecture#claude-writes-remotion)
 - taste lives in markdown, not code (arch/architecture#styles-in-skill)
 - state: one folder per video; Preview and Final share one TSX (arch/architecture#per-video-folder) · commands read the local index, not the Photos DB (arch/architecture#local-index)
 - hard lines: personal photos/outputs never committed (arch/architecture#personal-data-never-committed) · Photos library is read-only, nothing is ever deleted (arch/architecture#library-read-only) · no bulk iCloud download (arch/architecture#fetch-only-picks) · photos stay local (ceo/business#photos-stay-local) · read third-party skills before installing (arch/architecture#read-third-party-skills)
@@ -15,10 +15,10 @@ osxphotos reads local Photos metadata (people, labels, place, date, score, live_
 - serves: ceo/business#borrow-dont-reinvent · code: .claude/skills/** · by: dev+agent · 2026-11-30
 
 ## claude-writes-remotion
-Remotion renders. Claude writes the composition TSX fresh for each video, following the official remotion-best-practices skill (`useCurrentFrame`/`interpolate`, `<Img src={staticFile()}>`, no CSS animation or `Math.random`), and checks 3 frames with `remotion still` before every render.
-- why: user: a fixed template "will be brittle"; Styles need freedom
-- not: fixed template + shots.json (rejected by user) · ffmpeg Ken Burns scripts (too limited)
-- serves: pm/product#three-styles · code: remotion/** · by: dev+agent · 2026-11-30
+Remotion renders. Each memory's composition (`videos/<slug>/Memory.tsx`, `Poster.tsx`) is written fresh by Claude from the Style, following the official remotion-best-practices skill (`useCurrentFrame`/`interpolate`, `staticFile`, no CSS animation or `Math.random`), and checked with `remotion still` before every render. Reusable mechanisms live in a shared kit and are imported, not copied: `remotion/src/kit/layout.ts` (Composition helpers: uniformGrid, justifiedRows, …) and `remotion/src/kit/Photo.tsx` (Image edits: clip, rotate + cover-zoom, focal crop, grade).
+- why: user: a fixed template "will be brittle"; Styles need freedom; user: "reusing code is good" (layout and tilt code were copy-pasted across memories; a fix had to be made twice)
+- not: fixed template + shots.json (rejected by user) · ffmpeg Ken Burns scripts (too limited) · copying mechanisms into every memory (replaced 2026-11-30: fixes didn't propagate)
+- serves: pm/product#three-styles · pm/product#facts-then-edits · code: remotion/** · by: dev+agent · 2026-11-30
 
 ## styles-in-skill
 Taste lives in the skill as markdown Style briefs (`styles/<name>.md`) and story rules; no Style is hard-coded in code.

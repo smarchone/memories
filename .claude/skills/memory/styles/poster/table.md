@@ -6,3 +6,7 @@ Prints scattered on a table, shot from above.
 - **Writing:** handwritten (Caveat 600, `#3a3530`) on the bottom strip of each print: a place or a month, never both.
 - **Title:** a paper luggage tag or a strip of masking tape in one corner, with the place and date range in Caveat.
 - **Formats:** square 2160×2160 · portrait 4:5 2160×2700 · print A3 (from originals; fewer, larger prints).
+
+## Composition & edits (kit)
+- **Composition:** a scatter of prints (positions and overlaps seeded by index), linen background, title tag.
+- **Edits:** **ignore the tilt Facts**; give each print a deliberate tilt of −7° to +7°, seeded by its position · faded-print grade (`grade: 'contrast(0.94) saturate(0.9) sepia(0.08)'`).

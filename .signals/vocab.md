@@ -14,3 +14,7 @@
 | **Storyboard** | one plain, numbered image of the Picks in order, from Thumbnails; always the first step | the review checkpoint before any render |
 | **Poster** | a still made from the approved Picks in a poster Style | a shareable memory without video |
 | **Index** | `.cache/index.jsonl`, one row per photo, built read-only from Photos | every command reads it instead of the database |
+| **Composition** | where photos go, how big, in what order, plus background and text (poster: grid/rows/scatter; video: the timeline) | half of every Style; helpers in `kit/layout.ts` |
+| **Image edit** | what happens inside one photo's frame: straighten, focal crop, grade, deliberate tilt, motion | the other half of every Style; `kit/Photo.tsx` |
+| **Facts** | measured properties of a photo (tilt now; subject, light later), reviewed once per memory | edits use them; switching Style doesn't re-measure |
+
