@@ -19,10 +19,10 @@ claude
 ```
 
 ```
-/memory "Rajasthan forts, no people"            → storyboard · reply "go" or "swap 08"
-/memory preview rajasthan-forts poster          → poster from thumbnails
-/memory preview rajasthan-forts video           → video from thumbnails
-/memory final rajasthan-forts video             → full quality
+/memories "Rajasthan forts, no people"            → storyboard · reply "go" or "swap 08"
+/memories preview rajasthan-forts poster          → poster from thumbnails
+/memories preview rajasthan-forts video           → video from thumbnails
+/memories final rajasthan-forts video             → full quality
 ```
 
 More: [COMMANDS.md](COMMANDS.md) · [MENTAL_MODEL.md](MENTAL_MODEL.md)

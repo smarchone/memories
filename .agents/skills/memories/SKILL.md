@@ -1,11 +1,11 @@
 ---
-name: memory
-description: Make photo memories (a silent MP4 video or a poster) from the user's Photos library. Every memory goes storyboard → preview → final. Use for /memory "<prompt>", /memory edit <slug> "<note>", /memory preview <slug> video|poster [--style] [--format], /memory final <slug> video|poster [--quality], /memory chapters. Reads the library read-only via the local index and thumbnails.
+name: memories
+description: Make photo memories (a silent MP4 video or a poster) from the user's Photos library. Every memory goes storyboard → preview → final. Use for /memories "<prompt>", /memories edit <slug> "<note>", /memories preview <slug> video|poster [--style] [--format], /memories final <slug> video|poster [--quality], /memories chapters. Reads the library read-only via the local index and thumbnails.
 ---
 
 # memory
 
-Works with any agent that loads Agent Skills (Claude Code, Codex, Cursor, Gemini CLI, …). `/memory …` below means: run this skill with those arguments; agents without slash commands can just be asked, e.g. "use the memory skill: preview nepal-hiking poster".
+Works with any agent that loads Agent Skills (Claude Code, Codex, Cursor, Gemini CLI, …). `/memories …` below means: run this skill with those arguments; agents without slash commands can just be asked, e.g. "use the memories skill: preview nepal-hiking poster".
 
 Read `AGENTS.md` first: **the Photos library is read-only**; never delete or modify anything in it.
 **You direct.** The user prompts; you make every call (picks, style, format, edits, composition) and follow any taste they name (pm/product#claude-directs). Their only gates: "go" at the storyboard and "go" at the preview.
@@ -16,11 +16,11 @@ Decisions: `.signals/` (with the signals skill: `/signals ctx memory`; otherwise
 
 | command | does | downloads |
 |---|---|---|
-| `/memory "<prompt>"` | pick photos → **storyboard** → stop until "go" | none |
-| `/memory edit <slug> "<note>"` | change picks/order/timing/text; redo the step the memory is at | none |
-| `/memory preview <slug> video\|poster [--style] [--format]` | low-res version from thumbnails | none |
-| `/memory final <slug> video\|poster [--quality]` | full version | asks if >200MB |
-| `/memory chapters` | propose trips/chapters into `trips.md` | none |
+| `/memories "<prompt>"` | pick photos → **storyboard** → stop until "go" | none |
+| `/memories edit <slug> "<note>"` | change picks/order/timing/text; redo the step the memory is at | none |
+| `/memories preview <slug> video\|poster [--style] [--format]` | low-res version from thumbnails | none |
+| `/memories final <slug> video\|poster [--quality]` | full version | asks if >200MB |
+| `/memories chapters` | propose trips/chapters into `trips.md` | none |
 
 | option | video | poster |
 |---|---|---|
@@ -86,7 +86,7 @@ Originals (for `mixed`: only picks flagged soft; for `full`: all):
 - poster: `npx remotion still src/index.ts <slug>-poster out/<slug>-poster.jpg --props='{"quality":"<q>"}'`
 
 ## Edits
-`/memory edit <slug> "<note>"`: change `picks.md` and the TSX in place; re-stage only new picks; redo the current step (storyboard, preview or final). An edit that replaces the picks or the format first saves the old version to `memories/<slug>/v<n>/` and `out/<slug>-v<n>-preview.mp4`. A style change keeps the picks.
+`/memories edit <slug> "<note>"`: change `picks.md` and the TSX in place; re-stage only new picks; redo the current step (storyboard, preview or final). An edit that replaces the picks or the format first saves the old version to `memories/<slug>/v<n>/` and `out/<slug>-v<n>-preview.mp4`. A style change keeps the picks.
 
 ## Output
 `remotion/out/<slug>-preview.mp4`, `<slug>.mp4`, `<slug>-poster-preview.jpg`, `<slug>-poster.jpg`. Personal; gitignored; never committed or published.

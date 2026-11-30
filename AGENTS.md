@@ -1,7 +1,7 @@
 # memories
 
 Photo memories (videos and posters) made from the Mac Photos library with osxphotos, Apple Vision and agent-written Remotion code.
-Instructions for every coding agent, Claude Code included. Skills live in `.agents/skills/` (`memory` plus the official Remotion skills); `.claude/skills/` holds symlinks to them.
+Instructions for every coding agent, Claude Code included. Skills live in `.agents/skills/` (`memories` plus the official Remotion skills); `.claude/skills/` holds symlinks to them.
 Decisions live in `.signals/` (run `/signals ctx <task>` before building). Background: `RESEARCH.md`, `COMMANDS.md`, `library-check.md`, `trips.md`.
 
 ## The Photos library is read-only. No exceptions.

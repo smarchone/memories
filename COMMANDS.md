@@ -10,11 +10,11 @@ Every memory goes **storyboard → preview → final**, as a **video** or a **po
 ## Commands
 | command | does | downloads |
 |---|---|---|
-| `/memory "<prompt>"` | picks the photos → storyboard; stops until you say "go" | none |
-| `/memory edit <slug> "<note>"` | changes picks, order, timing or text; redoes the step you're on | none |
-| `/memory preview <slug> video\|poster [--style] [--format]` | low-res version from thumbnails | none |
-| `/memory final <slug> video\|poster [--quality]` | the finished version | asks if > 200MB |
-| `/memory chapters` | proposes trips and chapters in `trips.md` | none |
+| `/memories "<prompt>"` | picks the photos → storyboard; stops until you say "go" | none |
+| `/memories edit <slug> "<note>"` | changes picks, order, timing or text; redoes the step you're on | none |
+| `/memories preview <slug> video\|poster [--style] [--format]` | low-res version from thumbnails | none |
+| `/memories final <slug> video\|poster [--quality]` | the finished version | asks if > 200MB |
+| `/memories chapters` | proposes trips and chapters in `trips.md` | none |
 
 ## Options (bold = default)
 | | video | poster |
@@ -70,15 +70,15 @@ collage   no words: 20–40 photos in a uniform grid, thin gutters, for blog pos
 
 ## Example
 ```
-> /memory "Nepal hiking, scenery only"
+> /memories "Nepal hiking, scenery only"
 → storyboard (16 picks) · "go" or changes
 > swap 10, it has people
 → storyboard v2
 > go
-> /memory preview nepal-hiking video --format reel        → 540×960 mp4, 0 MB
-> /memory preview nepal-hiking poster --style mosaic      → 1080×1350 jpg, 0 MB
-> /memory final nepal-hiking video                        → 2 originals ≈ 8MB → 1080×1920 mp4
-> /memory final nepal-hiking poster                       → 2160×2700 jpg, 0 MB
+> /memories preview nepal-hiking video --format reel        → 540×960 mp4, 0 MB
+> /memories preview nepal-hiking poster --style mosaic      → 1080×1350 jpg, 0 MB
+> /memories final nepal-hiking video                        → 2 originals ≈ 8MB → 1080×1920 mp4
+> /memories final nepal-hiking poster                       → 2160×2700 jpg, 0 MB
 ```
 
-Later: `/memory moment …` (6s loops) will follow the same steps.
+Later: `/memories moment …` (6s loops) will follow the same steps.

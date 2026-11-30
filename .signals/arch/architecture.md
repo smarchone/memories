@@ -24,7 +24,7 @@ Remotion renders. Each memory's composition (`memories/<slug>/Video.tsx`, `Poste
 ## styles-in-skill
 Taste lives in the skill as markdown Style briefs (`styles/<name>.md`) and story rules; no Style is hard-coded in code.
 - why: user: "support different directions/tastes inside the skill"
-- serves: pm/product#three-styles · code: .agents/skills/memory/** · by: dev · 2026-11-30
+- serves: pm/product#three-styles · code: .agents/skills/memories/** · by: dev · 2026-11-30
 
 ## per-memory-folder
 Each Memory keeps `memories/<slug>/` with picks.md + its TSX (`Video.tsx`, `Poster.tsx`), so edits are small diffs and re-renders need no re-export unless Picks change. Preview and Final share one TSX; only the image source switches (previews ↔ originals).

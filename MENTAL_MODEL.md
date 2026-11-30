@@ -10,7 +10,7 @@ Photos library (read-only)
    ▼
 index ──▶ trips.md (when / where: trips and chapters)
    │
-   │  "/memory <prompt>"
+   │  "/memories <prompt>"
    ▼
 candidates ─▶ picks ─▶ STORYBOARD ──"go"──▶ facts ─▶ image edits ─▶ composition ─▶ preview ─▶ final
  (~200)       (one set)  (you approve)       (measured   (per photo,     (space or      (thumbnails, (originals
@@ -36,7 +36,7 @@ Edits use **facts**: properties of a photo measured once per memory (tilt now; s
 
 | layer | where | holds |
 |---|---|---|
-| **what** (taste) | `.agents/skills/memory/styles/{video,poster}/*.md` | each style's composition + edits, in words and numbers |
+| **what** (taste) | `.agents/skills/memories/styles/{video,poster}/*.md` | each style's composition + edits, in words and numbers |
 | **how** (mechanism) | `remotion/src/kit/` | `layout.ts` (uniformGrid, justifiedRows) · `Photo.tsx` (clip, rotate + cover-zoom, focus, grade, zoom, pan) |
 | **this memory** | `remotion/memories/<slug>/` | `picks.md` + `Video.tsx` / `Poster.tsx`, written fresh from the style, built from the kit |
 
@@ -44,10 +44,10 @@ Edits use **facts**: properties of a photo measured once per memory (tilt now; s
 
 | step | you get | downloads |
 |---|---|---|
-| `/memory "<prompt>"` | storyboard: picks in order, numbered | none |
+| `/memories "<prompt>"` | storyboard: picks in order, numbered | none |
 | "go" or changes | ("swap 10", "drop 02", "no people") | none |
-| `/memory preview <slug> video\|poster` | low-res video or poster from thumbnails | none |
-| `/memory final <slug> video\|poster` | full size; `mixed` fetches only soft shots, `full` all | asks if > 200MB |
+| `/memories preview <slug> video\|poster` | low-res video or poster from thumbnails | none |
+| `/memories final <slug> video\|poster` | full size; `mixed` fetches only soft shots, `full` all | asks if > 200MB |
 
 ## Styles
 
@@ -79,4 +79,4 @@ tools/                         build_index · propose_trips · contact_sheets ·
 - **Test frames** before every render: black edges, cut faces, text over the subject.
 - **Download approval** over ~200MB.
 
-More detail: `COMMANDS.md` (commands and options), `.agents/skills/memory/SKILL.md` (the steps), `.signals/` (why each decision was made).
+More detail: `COMMANDS.md` (commands and options), `.agents/skills/memories/SKILL.md` (the steps), `.signals/` (why each decision was made).
