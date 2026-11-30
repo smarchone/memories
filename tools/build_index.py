@@ -1,10 +1,17 @@
 """Build .cache/index.jsonl: one line per photo/video, read-only from Photos.
 
 Fields: uuid, date (local ISO), tz, labels, score, live, movie, screenshot, missing, preview.
-Run with the osxphotos venv python. Takes ~7 min on a 1GB database.
+Run with any python: `python3 tools/build_index.py`. If osxphotos isn't importable (e.g. installed with
+pipx), it re-runs itself via `osxphotos run`. Takes ~7 min on a 1GB database.
 """
-import json, os, sys, time
-import osxphotos
+import json, os, shutil, sys, time
+try:
+    import osxphotos
+except ImportError:
+    exe = shutil.which("osxphotos")
+    if not exe:
+        sys.exit("osxphotos not found: install it first (pipx install osxphotos, or pip install osxphotos)")
+    os.execv(exe, [exe, "run", os.path.abspath(__file__), *sys.argv[1:]])
 
 out_path = sys.argv[1] if len(sys.argv) > 1 else ".cache/index.jsonl"
 os.makedirs(os.path.dirname(out_path), exist_ok=True)

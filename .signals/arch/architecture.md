@@ -13,7 +13,7 @@ osxphotos reads local Photos metadata (people, labels, place, date, score, live_
 - why: 60GB in iCloud vs 16GB local; metadata is all local; ceo/business#borrow-dont-reinvent
 - not: PhotoKit Swift CLI (flaky callbacks) · bulk download (disk)
 - revisit: osxphotos fails to fetch from iCloud reliably
-- serves: ceo/business#borrow-dont-reinvent · code: .claude/skills/** · by: dev+agent · 2026-11-30
+- serves: ceo/business#borrow-dont-reinvent · code: .agents/skills/** · by: dev+agent · 2026-11-30
 
 ## claude-writes-remotion
 Remotion renders. Each memory's composition (`videos/<slug>/Memory.tsx`, `Poster.tsx`) is written fresh by Claude from the Style, following the official remotion-best-practices skill (`useCurrentFrame`/`interpolate`, `staticFile`, no CSS animation or `Math.random`), and checked with `remotion still` before every render. Reusable mechanisms live in a shared kit and are imported, not copied: `remotion/src/kit/layout.ts` (Composition helpers: uniformGrid, justifiedRows, …) and `remotion/src/kit/Photo.tsx` (Image edits: clip, rotate + cover-zoom, focal crop, grade).
@@ -24,7 +24,7 @@ Remotion renders. Each memory's composition (`videos/<slug>/Memory.tsx`, `Poster
 ## styles-in-skill
 Taste lives in the skill as markdown Style briefs (`styles/<name>.md`) and story rules; no Style is hard-coded in code.
 - why: user: "support different directions/tastes inside the skill"
-- serves: pm/product#three-styles · code: .claude/skills/memory/** · by: dev · 2026-11-30
+- serves: pm/product#three-styles · code: .agents/skills/memory/** · by: dev · 2026-11-30
 
 ## per-video-folder
 Each Story keeps `videos/<slug>/` with picks.md + its TSX, so edits are small diffs and re-renders need no re-export unless Picks change. Preview and Final share one TSX; only the image source switches (previews ↔ originals).
@@ -35,10 +35,10 @@ Each Story keeps `videos/<slug>/` with picks.md + its TSX, so edits are small di
 ## read-third-party-skills
 Third-party skills are read in full before installing; their ideas are copied into our Styles, not run as dependencies. Exception: remotion-dev/skills.
 - why: installed skills run instructions in the session; ceo/business#borrow-dont-reinvent
-- serves: ceo/business#borrow-dont-reinvent · code: .claude/skills/** · by: agent · 2026-11-30
+- serves: ceo/business#borrow-dont-reinvent · code: .agents/skills/** · by: agent · 2026-11-30
 
 ## library-read-only
-The Photos library and iCloud Photos are read-only: never delete, move, edit or re-import any photo, video or metadata. Allowed: osxphotos read API/commands, `export` into project folders, sqlite3 with `mode=ro&immutable=1`. `export --download-missing` only for Picks (adds originals, changes nothing). Forbidden list lives in CLAUDE.md.
+The Photos library and iCloud Photos are read-only: never delete, move, edit or re-import any photo, video or metadata. Allowed: osxphotos read API/commands, `export` into project folders, sqlite3 with `mode=ro&immutable=1`. `export --download-missing` only for Picks (adds originals, changes nothing). Forbidden list lives in AGENTS.md.
 - why: user: "no videos/photos should be deleted from the sources"; DB operations must be read-only
 - not: osxphotos write commands (import, batch-edit, timewarp, push-exif, add-locations, sync) · PhotoKit change requests
 - serves: ceo/business#photos-stay-local · code: all · by: dev · 2026-11-30

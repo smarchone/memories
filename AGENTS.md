@@ -1,6 +1,7 @@
 # memories
 
-Photo memories (Moments, Stories) made from the Mac Photos library with osxphotos and Claude-written Remotion code, output as silent MP4.
+Photo memories (videos and posters) made from the Mac Photos library with osxphotos, Apple Vision and agent-written Remotion code.
+Instructions for every coding agent, Claude Code included. Skills live in `.agents/skills/` (`memory` plus the official Remotion skills); `.claude/skills/` holds symlinks to them.
 Decisions live in `.signals/` (run `/signals ctx <task>` before building). Background: `RESEARCH.md`, `COMMANDS.md`, `library-check.md`, `trips.md`.
 
 ## The Photos library is read-only. No exceptions.
@@ -35,4 +36,4 @@ If a task seems to need a write to the source, stop and ask. Don't look for a wo
 ## Layout
 - `tools/` — `build_index.py` (osxphotos venv python), `propose_trips.py`, `contact_sheets.py` (`uv run --with pillow`)
 - `.cache/index.jsonl` — one row per photo: uuid, date, tz, labels, score, live, movie, screenshot, missing, preview
-- osxphotos runs from `~/.local/pipx/venvs/osxphotos/bin/python` (≥ 0.78 needed for macOS 26)
+- osxphotos ≥ 0.78 (needed for macOS 26), installed any way; `python3 tools/build_index.py` finds it

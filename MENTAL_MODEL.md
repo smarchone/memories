@@ -36,7 +36,7 @@ Edits use **facts**: properties of a photo measured once per memory (tilt now; s
 
 | layer | where | holds |
 |---|---|---|
-| **what** (taste) | `.claude/skills/memory/styles/{video,poster}/*.md` | each style's composition + edits, in words and numbers |
+| **what** (taste) | `.agents/skills/memory/styles/{video,poster}/*.md` | each style's composition + edits, in words and numbers |
 | **how** (mechanism) | `remotion/src/kit/` | `layout.ts` (uniformGrid, justifiedRows) · `Photo.tsx` (clip, rotate + cover-zoom, focus, grade, zoom, pan) |
 | **this memory** | `remotion/videos/<slug>/` | `picks.md` + `Memory.tsx` / `Poster.tsx`, written fresh from the style, built from the kit |
 
@@ -78,4 +78,4 @@ tools/                         build_index · propose_trips · contact_sheets ·
 - **Test frames** before every render: black edges, cut faces, text over the subject.
 - **Download approval** over ~200MB.
 
-More detail: `COMMANDS.md` (commands and options), `.claude/skills/memory/SKILL.md` (the steps), `.signals/` (why each decision was made).
+More detail: `COMMANDS.md` (commands and options), `.agents/skills/memory/SKILL.md` (the steps), `.signals/` (why each decision was made).

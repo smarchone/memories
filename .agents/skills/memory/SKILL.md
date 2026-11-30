@@ -5,8 +5,10 @@ description: Make photo memories (a silent MP4 video or a poster) from the user'
 
 # memory
 
-Read `CLAUDE.md` first: **the Photos library is read-only**; never delete or modify anything in it.
-Decisions: `.signals/` (`/signals ctx memory`). Terms: Story, Picks, Storyboard, Preview, Final, Poster, Thumbnail, Style, Trip, Chapter.
+Works with any agent that loads Agent Skills (Claude Code, Codex, Cursor, Gemini CLI, …). `/memory …` below means: run this skill with those arguments; agents without slash commands can just be asked, e.g. "use the memory skill: preview nepal-hiking poster".
+
+Read `AGENTS.md` first: **the Photos library is read-only**; never delete or modify anything in it.
+Decisions: `.signals/` (with the signals skill: `/signals ctx memory`; otherwise read `.signals/map.md`). Terms: Story, Picks, Storyboard, Preview, Final, Poster, Thumbnail, Style, Trip, Chapter.
 
 ## Commands
 
@@ -39,7 +41,7 @@ A memory has **one storyboard = one set of Picks** (`picks.md`, `public/<slug>/p
 
 ### 0 · Index
 If `.cache/index.jsonl` is missing or older than the last import, rebuild it (read-only):
-`~/.local/pipx/venvs/osxphotos/bin/python tools/build_index.py .cache/index.jsonl`
+`python3 tools/build_index.py`
 
 ### 1 · Candidates
 Turn the prompt into filters (`trips.md` for dates and names; time zone = country):
@@ -64,7 +66,7 @@ Check it yourself against the prompt and fix it first. For "no people" (or any r
 - **poster:** write `remotion/videos/<slug>/Poster.tsx` fresh from `styles/poster/<style>.md`; register a `<Still>` (id `<slug>-poster`, the format's size, prop `quality`).
 - **kit:** build from `remotion/src/kit/` instead of re-writing mechanisms. Composition helpers live in `kit/layout.ts` (`tilesFromSizes`, `uniformGrid`, `justifiedRows`, which wraps Flickr's `justified-layout`; prefer a proven library over new layout maths), and image edits in `kit/Photo.tsx` (`<Photo src x y w h edits={{rotate, focus, grade, zoom, pan, origin}}/>`, a clip box with cover-zoom so rotated photos never show corners; for video, compute `zoom`/`pan` per frame with `interpolate()` and pass them in). Each style's **Composition & edits** section says which to use. A new reusable mechanism goes into the kit, never copied into a memory.
 - **facts → edits:** after staging, run `uv run -q --with opencv-python-headless --with numpy --with pillow python tools/facts.py <slug>`. It uses Apple Vision on-device (`tools/vision_facts.swift`, compiled to `.cache/bin/`) for the horizon and for people/face boxes, falls back to line-finding (`tools/tilt.py`) for buildings, and writes `.cache/runs/<slug>/facts.json` + `tilt-check.jpg` + `people-check.jpg`. **Review both sheets.** Reject tilts that look worse: upward or receding perspective, ridges, wires (in the first run about half were rejected). Mark each `reviewed` in facts.json. Vision finds clear people and faces but **misses tiny figures**, so for "no people" the close-up check is still required. Put the accepted angles in the composition as `TILT` and pass them to `<Photo edits>` only if the style's Edits say to straighten (table and polaroid ignore them).
-Follow `.claude/skills/remotion-best-practices`: animation only via `useCurrentFrame()` + `interpolate()`, no CSS animation or `Math.random()` (seed any scatter by index), images via `staticFile()`, `TransitionSeries` for video cuts. Image folder = `preview/` for preview and `local`, `final/` for `mixed`/`full`; that is the only difference between steps.
+Follow `.agents/skills/remotion-best-practices`: animation only via `useCurrentFrame()` + `interpolate()`, no CSS animation or `Math.random()` (seed any scatter by index), images via `staticFile()`, `TransitionSeries` for video cuts. Image folder = `preview/` for preview and `local`, `final/` for `mixed`/`full`; that is the only difference between steps.
 
 ### 6 · Stills
 `cd remotion && npx remotion still src/index.ts <id> ../.cache/runs/<slug>/still-<f>.png --frame=<f> --scale=0.5` — video: first, middle, last frame (frames must be < duration); poster: frame 0. Look; fix black edges, cut faces, text over the subject, people when the prompt says none.

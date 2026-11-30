@@ -16,7 +16,7 @@
 Two outputs: Moments (`/moment`, 4–8s loops, first frame = last frame) and Stories (`/memory`, ~60s with an arc). Story = Variant 3 Story Director; Moment = Variant 2.
 - why: user picked "moments + story director"
 - not: Album→MP4 only (no picking) · Growing Studio (premature) · Borrowed Director (taste not ours)
-- serves: ceo/business#personal-memories-own-taste · code: .claude/skills/** · by: dev · 2026-11-30
+- serves: ceo/business#personal-memories-own-taste · code: .agents/skills/** · by: dev · 2026-11-30
 
 ## mp4-only
 Every output is a silent H.264 MP4 (30fps). No GIF.
@@ -29,32 +29,32 @@ Every output is a silent H.264 MP4 (30fps). No GIF.
 - why: user: "styles limited to 3 for now"; user: keep poster and video styles different, with a default for each; user: a no-words poster that maximises photos and minimises empty space, for blog posts; user: "let collage be uniform"
 - not: posters always in the video's Style (replaced 2026-11-30: user wants them separate) · paired defaults (user chose one default per output) · exactly 3 poster Styles (replaced 2026-11-30: user added collage) · collage rows by default (uneven with few landscapes)
 - revisit: prompts keep fitting none of the styles
-- serves: pm/product#moments-and-stories · code: .claude/skills/memory/styles/** · by: dev+agent · 2026-11-30
+- serves: pm/product#moments-and-stories · code: .agents/skills/memory/styles/** · by: dev+agent · 2026-11-30
 
 ## chapters-and-trips
 Claude proposes Trips and Chapters with start and end dates in `trips.md`; the user reviews and edits them, and those edits are kept on every later run. Boundaries come from time-zone changes (exact country crossings), photo-density shifts, scene-label shifts and Claude skimming contact sheets of local previews; no GPS needed. Prompts can name a trip, chapter, person or feeling.
 - why: travel was continuous (no gaps to split on); only 0.3% of photos have GPS; user: "you suggest start and end, I review and edit"
 - not: base = 3+ weeks in one GPS city (replaced 2026-11-30: GPS off on 99.7% of photos) · user writes every chapter by hand (slow) · albums (user doesn't keep them)
 - revisit: proposed boundaries need heavy edits on most trips
-- serves: pm/product#moments-and-stories · code: .claude/skills/memory/** · by: dev+agent · 2026-11-30
+- serves: pm/product#moments-and-stories · code: .agents/skills/memory/** · by: dev+agent · 2026-11-30
 
 ## storyboard-preview-final
 Every memory goes storyboard → preview → final, for a `video` or a `poster`. Storyboard: one plain, numbered image of the Picks in order; always made, and the skill waits for "go". Preview: from thumbnails, no download (video 540p, poster 1080px wide). Final `--quality`: `local` (thumbnails; video 720p) · `mixed` (originals only for picks whose thumbnail is too soft) · `full` (originals for all). Defaults: video final `mixed`; poster final `local` for square/portrait, `full` for print. Same composition code at every step; only the image source changes.
 - why: user: "storyboard -> preview -> poster | video"; options, with originals only when needed; 88% of thumbnails are ~1024px, 12% only 360×480
 - not: optional storyboard (replaced 2026-11-30: user made it the first step) · "draft" as the name (renamed preview) · final always from originals (replaced 2026-11-30)
-- serves: pm/product#moments-and-stories · code: .claude/skills/memory/** · by: dev+agent · 2026-11-30
+- serves: pm/product#moments-and-stories · code: .agents/skills/memory/** · by: dev+agent · 2026-11-30
 
 ## approve-large-downloads
 Ask before fetching originals only when a fetch is over ~200MB; smaller fetches just run.
 - why: user: "keep approval for large downloads"; 16GB local disk
 - not: approve every Story (friction)
-- serves: arch/architecture#fetch-only-picks · code: .claude/skills/** · by: dev · 2026-11-30
+- serves: arch/architecture#fetch-only-picks · code: .agents/skills/** · by: dev · 2026-11-30
 
 ## natural-prompts-editor-notes
 Users prompt with chapters, trips, people and feelings, never dates or album names. Edits are notes ("drop Porto, slower ending"); changing the Style reuses the Picks.
 - why: the feel should be like directing an editor
 - not: flags for dates/albums
-- serves: pm/product#moments-and-stories · code: .claude/skills/** · by: agent · 2026-11-30
+- serves: pm/product#moments-and-stories · code: .agents/skills/** · by: agent · 2026-11-30
 
 ## story-formats
 Video `--format`: `wide` 16:9 (default; 1920×1080, chapters with title cards) · `reel` 9:16 (1080×1920, ~30s, ~2.3s/shot, no chapter cards, text kept in the middle band clear of Instagram's top bar and caption). Poster `--format`: `portrait` 4:5 (default; 2160×2700) · `square` 1:1 (2160×2160) · `print` A3 (from originals).
@@ -76,11 +76,11 @@ An edit that replaces the picks or format keeps the previous version (`videos/<s
 One memory has one Storyboard = one set of Picks, in one folder (`public/<slug>/preview/`, `final/`). The poster uses all Picks; the video uses all of them or drops some for length (marked `video: skip` in picks.md) but never adds a photo outside the Picks. An edit changes the Picks once and both outputs follow. Picks are checked as whole frames (the poster barely crops), e.g. for "no people".
 - why: user: separate picks per output "makes editing confusing"; user: "video can drop some pics for length issues, but shares the same picked ones"
 - not: separate pick sets per output (confusing edits, two folders) · video forced to use every pick (lengths blow up)
-- serves: pm/product#storyboard-preview-final · pm/product#poster-output · code: .claude/skills/memory/**, tools/stage.py · by: dev · 2026-11-30
+- serves: pm/product#storyboard-preview-final · pm/product#poster-output · code: .agents/skills/memory/**, tools/stage.py · by: dev · 2026-11-30
 
 ## facts-then-edits
 After "go", photo Facts are measured once per memory and reviewed once (tilt and people via `tools/facts.py`, see arch/architecture#vision-facts; subject and light later), stored per memory in `.cache/runs/<slug>/`. Each Style's markdown has a Composition part (layout) and an Edits part (which Image edits it applies to each photo, using the Facts, e.g. collage straightens; table ignores tilt and adds seeded ±7°). Switching Style reuses the Facts without re-review.
 - why: user: tilt is good, but some styles should drop it and others need different image edits; user: "layout is poster composition, photo is image editing"
 - not: one global edit pipeline for every style (wrong for table/polaroid) · re-measuring per style (repeat reviews)
-- serves: pm/product#three-styles · pm/product#shared-picks · code: .claude/skills/memory/styles/**, tools/tilt.py · by: dev+agent · 2026-11-30
+- serves: pm/product#three-styles · pm/product#shared-picks · code: .agents/skills/memory/styles/**, tools/tilt.py · by: dev+agent · 2026-11-30
 

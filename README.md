@@ -13,9 +13,8 @@ pick ──▶ edit ──▶ compose ──▶ preview (0 MB) ──▶ final
 ## Use
 
 ```bash
-pipx install osxphotos
 cd remotion && npm install && cd ..
-~/.local/pipx/venvs/osxphotos/bin/python tools/build_index.py
+python3 tools/build_index.py
 claude
 ```
 
