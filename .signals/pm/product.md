@@ -1,6 +1,7 @@
 # PM · product
 ## Brief
-- core loop: prompt → Picks → Storyboard → "go" → Preview (video | poster) → editor notes → Final (pm/product#storyboard-preview-final · pm/product#natural-prompts-editor-notes)
+- core loop: prompt → Picks → Storyboard → "go" → Preview (video | poster) → "go" → Final; notes at either stop (pm/product#storyboard-preview-final · pm/product#natural-prompts-editor-notes)
+- director: Claude makes every call (picks, Style, format, edits, composition); a taste you name wins (pm/product#claude-directs)
 - outputs: Stories as video (silent MP4) or Poster; Moments later (pm/product#moments-and-stories · pm/product#mp4-only · pm/product#poster-output)
 - the moment: seeing the storyboard of "my Lisbon months" before anything renders or downloads (pm/product#storyboard-preview-final)
 - quality: final `local` · `mixed` (video default) · `full`; originals only when needed (pm/product#storyboard-preview-final)
@@ -39,10 +40,10 @@ Claude proposes Trips and Chapters with start and end dates in `trips.md`; the u
 - serves: pm/product#moments-and-stories · code: .agents/skills/memory/** · by: dev+agent · 2026-11-30
 
 ## storyboard-preview-final
-Every memory goes storyboard → preview → final, for a `video` or a `poster`. Storyboard: one plain, numbered image of the Picks in order; always made, and the skill waits for "go". Preview: from thumbnails, no download (video 540p, poster 1080px wide). Final `--quality`: `local` (thumbnails; video 720p) · `mixed` (originals only for picks whose thumbnail is too soft) · `full` (originals for all). Defaults: video final `mixed`; poster final `local` for square/portrait, `full` for print. Same composition code at every step; only the image source changes.
-- why: user: "storyboard -> preview -> poster | video"; options, with originals only when needed; 88% of thumbnails are ~1024px, 12% only 360×480
-- not: optional storyboard (replaced 2026-11-30: user made it the first step) · "draft" as the name (renamed preview) · final always from originals (replaced 2026-11-30)
-- serves: pm/product#moments-and-stories · code: .agents/skills/memory/** · by: dev+agent · 2026-11-30
+Every memory goes storyboard → preview → final, for a `video` or a `poster`. Two stops: Storyboard (one plain, numbered image of the Picks in order; always made) waits for "go" or notes; Preview (from thumbnails, no download; video 540p, poster 1080px wide) waits for "go" → Final, or notes: dropping/swapping photos goes back to the Storyboard, other notes redo the Preview. Final `--quality`: `local` (thumbnails; video 720p) · `mixed` (originals only for picks whose thumbnail is too soft) · `full` (originals for all). Defaults: video final `mixed`; poster final `local` for square/portrait, `full` for print. Same composition code at every step; only the image source changes.
+- why: user: "storyboard -> preview -> poster | video"; user: "storyboard -> go? -> preview -> go? or drop or edit storyboard"; options, with originals only when needed; 88% of thumbnails are ~1024px, 12% only 360×480
+- not: optional storyboard (replaced 2026-11-30: user made it the first step) · "draft" as the name (renamed preview) · final always from originals (replaced 2026-11-30) · Final only by `/memory final` command (replaced 2026-12-01: "go" at the Preview starts it)
+- serves: pm/product#moments-and-stories · code: .agents/skills/memory/** · by: dev+agent · 2026-12-01
 
 ## approve-large-downloads
 Ask before fetching originals only when a fetch is over ~200MB; smaller fetches just run.
@@ -89,3 +90,9 @@ The poster always uses all Picks. Claude judges which poster Style suits them: w
 - why: 24 Picks vs diary’s 16; user: "claude can take decisions … to make the best judgement over styles", narrowed to keep pm/product#shared-picks
 - not: poster drops Picks to fit a Style (would break pm/product#shared-picks) · always stop and ask (friction on a cheap preview)
 - serves: pm/product#shared-picks · pm/product#three-styles · code: .agents/skills/memory/SKILL.md, COMMANDS.md · by: dev+agent · 2026-12-01
+
+## claude-directs
+The user prompts; Claude makes every call: Picks, Style, format, edits and composition, for video and poster. When the user names a taste ("polaroid", "warmer", "slow ending", "more of me"), Claude follows it and decides the rest. The user's only gates are the two stops in pm/product#storyboard-preview-final.
+- why: user: "i'll just prompt and claude can make the judgement about pick, edit, compose across styles"; "some times i might ask specific taste"
+- not: asking the user to choose options (friction) · no stops at all (user kept storyboard and preview "go")
+- serves: pm/product#natural-prompts-editor-notes · pm/product#storyboard-preview-final · ceo/business#personal-memories-own-taste · code: .agents/skills/memory/** · by: dev · 2026-12-01

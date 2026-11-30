@@ -1,10 +1,10 @@
 # Commands · memories
 
-Every memory goes **storyboard → preview → final**, as a **video** or a **poster**.
+Every memory goes **storyboard → preview → final**, as a **video** or a **poster**. You prompt; Claude makes every call (picks, style, format, edits, composition) and follows any taste you name. You only say "go" or send notes, twice.
 ```
-"<prompt>" ─▶ storyboard ──"go"──▶ preview  video|poster ──▶ final  video|poster
-              (picks, always)       (from thumbnails, 0 MB)     (asks if > 200MB)
-                  ▲ edit ↺              ▲ edit ↺
+"<prompt>" ─▶ storyboard ──"go"──▶ preview  video|poster ──"go"──▶ final  video|poster
+              (picks, always)       (from thumbnails, 0 MB)           (asks if > 200MB)
+                  ▲ notes ↺             ▲ notes ↺ (drop/swap photos → back to storyboard)
 ```
 
 ## Commands

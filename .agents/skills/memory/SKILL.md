@@ -8,6 +8,8 @@ description: Make photo memories (a silent MP4 video or a poster) from the user'
 Works with any agent that loads Agent Skills (Claude Code, Codex, Cursor, Gemini CLI, …). `/memory …` below means: run this skill with those arguments; agents without slash commands can just be asked, e.g. "use the memory skill: preview nepal-hiking poster".
 
 Read `AGENTS.md` first: **the Photos library is read-only**; never delete or modify anything in it.
+**You direct.** The user prompts; you make every call (picks, style, format, edits, composition) and follow any taste they name (pm/product#claude-directs). Their only gates: "go" at the storyboard and "go" at the preview.
+
 Decisions: `.signals/` (with the signals skill: `/signals ctx memory`; otherwise read `.signals/map.md`). Terms: Story, Picks, Storyboard, Preview, Final, Poster, Thumbnail, Style, Trip, Chapter.
 
 ## Commands
@@ -26,7 +28,7 @@ Decisions: `.signals/` (with the signals skill: `/signals ctx memory`; otherwise
 | `--format` | **wide** 16:9 1920×1080 · reel 9:16 1080×1920 | **portrait** 4:5 2160×2700 · square 2160×2160 · print A3 |
 | `--quality` (final) | **mixed** · local · full | **local** (square/portrait) · **full** (print) |
 
-Bold = default. The prompt may imply options ("for instagram" → video reel).
+Bold = default when nothing points elsewhere; you choose options from the prompt and the picks ("for instagram" → video reel), and a taste the user names wins.
 
 ```
 "<prompt>" ─▶ 1 candidates ─▶ 2 pick ─▶ 3 storyboard ─"go"─▶ 4 stage ─▶ 5 code ─▶ 6 stills ✓ ─▶ 7 preview
@@ -75,7 +77,7 @@ Follow `.agents/skills/remotion-best-practices`: animation only via `useCurrentF
 ### 7 · Preview
 - video: `npx remotion render src/index.ts <slug> out/<slug>-preview.mp4 --scale=0.5 --crf=23`
 - poster: `npx remotion still src/index.ts <slug>-poster out/<slug>-poster-preview.jpg --scale=0.5`
-No download. Give the path and what to look at.
+No download. Give the path and what to look at, then **stop** until the user says "go" (→ step 8 with the default `--quality`), or sends notes: dropping or swapping photos goes back to the storyboard (step 3); other notes redo the preview.
 
 ### 8 · Final
 Originals (for `mixed`: only picks flagged soft; for `full`: all):
