@@ -1,0 +1,16 @@
+# personal photos and metadata — never commit
+.cache/
+remotion/public/
+remotion/out/
+remotion/videos/*/previews/
+out/
+*.mp4
+*.mov
+*.heic
+*.jpg
+*.jpeg
+node_modules/
+.DS_Store
+
+variants
+TODO
