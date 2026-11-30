@@ -1,4 +1,5 @@
 // Composition helpers: where each photo goes. Pure maths, no rendering.
+import justifiedLayout from 'justified-layout';
 // Shared by every memory's composition; fix bugs here, not in copies.
 
 export type Tile = {nn: number; a: number}; // a = width / height
@@ -27,41 +28,47 @@ export const uniformGrid = (tiles: Tile[], {width, height, gutter: g}: Box, cols
   return tiles.map((t, i) => ({nn: t.nn, x: g + (i % best.cols) * (w + g), y: g + Math.floor(i / best.cols) * (h + g), w, h}));
 };
 
-// split a list into k consecutive, near-equal groups
-const split = <T,>(xs: T[], k: number): T[][] => {
-  const out: T[][] = [];
-  for (let i = 0; i < k; i++) out.push(xs.slice(Math.round((i * xs.length) / k), Math.round(((i + 1) * xs.length) / k)));
-  return out.filter((r) => r.length);
+// Justified rows grouped by orientation (portrait rows and landscape rows), using Flickr's justified-layout
+// for the row breaking. Every row spans the full width; the shared target row height is searched so the
+// rows fill the height, then a small leftover factor trims each photo so the fit is exact.
+type Row = {tiles: Tile[]; widths: number[]; xs: number[]; h: number; top: number};
+
+const flickrRows = (tiles: Tile[], width: number, g: number, target: number): Row[] => {
+  if (!tiles.length) return [];
+  const {boxes} = justifiedLayout(
+    tiles.map((t) => t.a),
+    {containerWidth: width, containerPadding: g, boxSpacing: g, targetRowHeight: target, targetRowHeightTolerance: 0.25, widowLayoutStyle: 'justify'},
+  );
+  const rows: Row[] = [];
+  boxes.forEach((b, i) => {
+    const last = rows[rows.length - 1];
+    if (last && Math.abs(last.top - b.top) < 0.5) {
+      last.tiles.push(tiles[i]); last.widths.push(b.width); last.xs.push(b.left);
+    } else rows.push({tiles: [tiles[i]], widths: [b.width], xs: [b.left], h: b.height, top: b.top});
+  });
+  return rows;
 };
 
-// Justified rows grouped by orientation: rows hold 4–7 portraits or 2–4 landscapes, every row spans the
-// full width, rows fill the height exactly (each photo trimmed by the small leftover factor).
 export const justifiedRows = (tiles: Tile[], {width, height, gutter: g}: Box): Cell[] => {
-  const W = width - 2 * g;
-  const H = height - 2 * g;
   const portraits = tiles.filter((t) => t.a < 1);
   const landscapes = tiles.filter((t) => t.a >= 1);
-  const rowH = (r: Tile[]) => (W - g * (r.length - 1)) / r.reduce((s, t) => s + t.a, 0);
-  const counts = (n: number, lo: number, hi: number) =>
-    n === 0 ? [0] : Array.from({length: n}, (_, i) => i + 1).filter((k) => n / k >= Math.min(lo, n) && n / k <= hi);
-  let best: {rows: Tile[][]; f: number} | null = null;
-  for (const rp of counts(portraits.length, 4, 7)) {
-    for (const rl of counts(landscapes.length, 2, 4)) {
-      const rows = [...(rp ? split(portraits, rp) : []), ...(rl ? split(landscapes, rl) : [])].sort((p, q) => p[0].nn - q[0].nn);
-      const f = (H - g * (rows.length - 1)) / rows.reduce((s, r) => s + rowH(r), 0);
-      if (!best || Math.abs(f - 1) < Math.abs(best.f - 1)) best = {rows, f};
-    }
+  const build = (target: number) => {
+    const rows = [...flickrRows(portraits, width, g, target), ...flickrRows(landscapes, width, g, target)].sort(
+      (p, q) => p.tiles[0].nn - q.tiles[0].nn, // story order by each row's first photo
+    );
+    const f = (height - g * (rows.length + 1)) / rows.reduce((s, r) => s + r.h, 0);
+    return {rows, f};
+  };
+  let best = build(height / 4);
+  for (let target = 120; target <= height / 2; target += 10) {
+    const b = build(target);
+    if (Math.abs(b.f - 1) < Math.abs(best.f - 1)) best = b;
   }
   const cells: Cell[] = [];
   let y = g;
-  for (const r of best!.rows) {
-    const w0 = rowH(r);
-    const h = w0 * best!.f;
-    let x = g;
-    for (const t of r) {
-      cells.push({nn: t.nn, x, y, w: w0 * t.a, h});
-      x += w0 * t.a + g;
-    }
+  for (const r of best.rows) {
+    const h = r.h * best.f;
+    r.tiles.forEach((t, i) => cells.push({nn: t.nn, x: r.xs[i], y, w: r.widths[i], h}));
     y += h + g;
   }
   return cells;
