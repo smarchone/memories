@@ -1,0 +1,15 @@
+memories
+Copyright 2026 Saikumar Chintada
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party content not covered by this license:
+
+- .agents/skills/remotion-* are copied from https://github.com/remotion-dev/skills
+  (see skills-lock.json for the pinned commit) and remain the property of
+  Remotion and their authors, under their terms.
+- Remotion (https://remotion.dev), installed via npm in remotion/, is under the
+  Remotion License, which requires a paid company license for some uses. See
+  https://www.remotion.dev/license.
+- osxphotos (https://github.com/RhetTbull/osxphotos) is a separate dependency
+  under its own MIT license and is not distributed with this project.

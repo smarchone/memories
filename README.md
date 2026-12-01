@@ -26,3 +26,7 @@ claude
 ```
 
 More: [COMMANDS.md](COMMANDS.md) · [MENTAL_MODEL.md](MENTAL_MODEL.md)
+
+## License
+
+[Apache 2.0](LICENSE). See [NOTICE](NOTICE) for third-party parts (Remotion skills and Remotion itself are under their own terms).
